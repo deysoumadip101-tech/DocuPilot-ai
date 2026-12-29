@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FFFBFA;
+  --color-blush: #FDF2F4;
+  --color-blush-strong: #FCE8EC;
+  --color-burgundy: #3B0A1A;
+  --color-burgundy-soft: #5A1E31;
+  --color-plum-muted: #6E4A56;
+  --color-crimson: #B91C3C;
+  --color-crimson-hover: #961530;
+  --color-hairline: #EAD8DD;
+  --color-hairline-strong: #DCC2C9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-burgundy);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #B91C3C;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B91C3C;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Multi-layer background & emblem animations (GPU-composited) */
+@keyframes ashoka-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ashoka-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes bg-orb-drift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0px) scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+@keyframes bg-orb-drift-slow {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+    opacity: 0.58;
+  }
+  50% {
+    transform: translate3d(-24px, 22px, 0px) scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+.ashoka-spin-slow {
+  animation: ashoka-spin-slow 56s linear infinite;
+  transform-origin: center;
+}
+
+.ashoka-float {
+  animation: ashoka-float 7.5s ease-in-out infinite;
+}
+
+.bg-orb-drift {
+  animation: bg-orb-drift 22s ease-in-out infinite;
+}
+
+.bg-orb-drift-slow {
+  animation: bg-orb-drift-slow 28s ease-in-out infinite;
+}
+
+@keyframes ashoka-stambh-breathe {
+  0%, 100% {
+    transform: perspective(560px) translate3d(0px, 0px, 0px) rotateY(-4deg) scale(1);
+  }
+  50% {
+    transform: perspective(560px) translate3d(0px, -5px, 0px) rotateY(4deg) scale(1.035);
+  }
+}
+
+@keyframes ashoka-bg-watermark-drift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(0px, -14px, 0px) scale(1.04);
+  }
+}
+
+.ashoka-stambh-breathe {
+  animation: ashoka-stambh-breathe 5.8s ease-in-out infinite;
+}
+
+.ashoka-bg-watermark-drift {
+  animation: ashoka-bg-watermark-drift 12s ease-in-out infinite;
+}
+
+.bg-grid-layer {
+  background-image:
+    linear-gradient(to right, rgba(59, 10, 26, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 10, 26, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-dot-layer {
+  background-image: radial-gradient(rgba(185, 28, 60, 0.12) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+@keyframes layer-drift-card {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(0px, -5px, 0px);
+  }
+}
+
+@keyframes layer-drift-card-delayed {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(0px, 4px, 0px);
+  }
+}
+
+.layer-float {
+  animation: layer-drift-card 7s ease-in-out infinite;
+}
+
+.layer-float-delayed {
+  animation: layer-drift-card-delayed 8.2s ease-in-out infinite;
+}
+
+/* Soft burgundy-tinted physical elevation for multi-layer depth */
+.shadow-layer-sm {
+  box-shadow:
+    0 2px 6px rgba(59, 10, 26, 0.04),
+    0 8px 18px -6px rgba(59, 10, 26, 0.07);
+}
+
+.shadow-layer-md {
+  box-shadow:
+    0 4px 12px rgba(59, 10, 26, 0.05),
+    0 16px 32px -12px rgba(59, 10, 26, 0.12);
+}
+
+.shadow-layer-lg {
+  box-shadow:
+    0 8px 20px rgba(59, 10, 26, 0.07),
+    0 24px 48px -18px rgba(59, 10, 26, 0.18);
+}
+
+.layer-hover-lift {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.layer-hover-lift:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow:
+    0 8px 18px rgba(59, 10, 26, 0.07),
+    0 20px 38px -14px rgba(59, 10, 26, 0.15);
+}
+
+/* Transform-only GPU panning grid (zero repaint per frame!) */
+@keyframes bg-grid-pan {
+  0% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  100% {
+    transform: translate3d(44px, 44px, 0px);
+  }
+}
+
+.bg-grid-pan {
+  background-image:
+    linear-gradient(to right, rgba(59, 10, 26, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 10, 26, 0.036) 1px, transparent 1px);
+  background-size: 44px 44px;
+  animation: bg-grid-pan 20s linear infinite;
+}
+
+@keyframes bg-ribbon-run {
+  0% {
+    transform: translate3d(-6%, -3%, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(6%, 3%, 0) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(-6%, -3%, 0) rotate(-5deg);
+  }
+}
+
+.bg-ribbon-run {
+  background:
+    linear-gradient(
+      125deg,
+      transparent 20%,
+      rgba(249, 206, 218, 0.28) 38%,
+      rgba(255, 251, 250, 0.08) 50%,
+      rgba(242, 186, 203, 0.24) 62%,
+      transparent 80%
+    );
+  animation: bg-ribbon-run 26s ease-in-out infinite;
+}
+
+/* Smooth page/tab/element entrance animation */
+@keyframes anim-page-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.anim-page-enter {
+  animation: anim-page-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Touch ripple ring expanding from pointer position */
+@keyframes touch-ripple {
+  0% {
+    width: 14px;
+    height: 14px;
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    width: 84px;
+    height: 84px;
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.touch-ripple {
+  animation: touch-ripple 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Touch feedback popup spring animation */
+@keyframes touch-popup-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.9);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, 0px) scale(1.03);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, 0px) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 0px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.96);
+  }
+}
+
+.touch-popup-in {
+  animation: touch-popup-in 1520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Universal tactile press feedback on interactive controls */
+button:not(:disabled):active,
+a:active {
+  transform: scale(0.97);
+}
+
+/* Flowing Indian National Flag & synchronized Ashoka Stambha animations (GPU-only) */
+@keyframes flag-cloth-wave {
+  0%, 100% {
+    transform: perspective(640px) rotateY(4deg) skewY(-0.6deg) translate3d(0px, 0px, 0px);
+  }
+  25% {
+    transform: perspective(640px) rotateY(-5deg) skewY(1.1deg) translate3d(0px, -2px, 0px);
+  }
+  50% {
+    transform: perspective(640px) rotateY(6deg) skewY(-1deg) translate3d(0px, 1px, 0px);
+  }
+  75% {
+    transform: perspective(640px) rotateY(-4deg) skewY(0.8deg) translate3d(0px, -1.5px, 0px);
+  }
+}
+
+@keyframes flag-fold-shimmer {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-14deg);
+  }
+  100% {
+    transform: translate3d(160%, 0, 0) skewX(-14deg);
+  }
+}
+
+@keyframes flag-edge-ripple {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(0px, -3.5px, 0px);
+  }
+}
+
+@keyframes chakra-spin-gentle {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vande-text-flow {
+  0% {
+    background-position: 0% 50%;
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    background-position: 100% 50%;
+    transform: translate3d(0px, -2px, 0px);
+  }
+  100% {
+    background-position: 200% 50%;
+    transform: translate3d(0px, 0px, 0px);
+  }
+}
+
+@keyframes enter-pill-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, calc(50% + 18px), 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 50%, 0) scale(1);
+  }
+}
+
+.flag-cloth-wave {
+  transform-origin: left center;
+  animation: flag-cloth-wave 4.6s ease-in-out infinite;
+}
+
+.flag-fold-shimmer {
+  animation: flag-fold-shimmer 3.2s linear infinite;
+}
+
+.flag-fold-shimmer-delayed {
+  animation: flag-fold-shimmer 3.2s linear 1.6s infinite;
+}
+
+.flag-edge-ripple {
+  animation: flag-edge-ripple 4.6s ease-in-out infinite;
+}
+
+.chakra-spin-gentle {
+  transform-origin: center;
+  animation: chakra-spin-gentle 24s linear infinite;
+}
+
+.vande-mataram-flow {
+  background-image: linear-gradient(
+    90deg,
+    #d97706 0%,
+    #ff9933 18%,
+    #3b0a1a 34%,
+    #000080 50%,
+    #138808 68%,
+    #ff9933 84%,
+    #d97706 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vande-text-flow 5.4s linear infinite;
+}
+
+.enter-pill-rise {
+  animation: enter-pill-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #1f0a10 !important;
+  }
+  .bg-grid-pan,
+  .bg-ribbon-run,
+  .bg-orb-drift,
+  .bg-orb-drift-slow,
+  .ashoka-bg-watermark-drift {
+    display: none !important;
+  }
+  section, article {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "DocuPilot",
+  "description": "India's AI-powered business compliance navigator for startups, MSMEs, and entrepreneurs. Discover applicable registrations, statutory fees, official portal links, document checklists, and personalized roadmaps.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
